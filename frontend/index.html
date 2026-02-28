@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlogSpace — Share Your Stories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">BlogSpace</span>
+      </div>
+      <div class="header-right">
+        <span id="postCount" class="post-count">Loading...</span>
+        <div id="statusDot" class="status-dot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-tag">✦ Community Blog</div>
+      <h1 class="hero-title">Share Your<br /><em>Stories</em> With<br />The World.</h1>
+      <p class="hero-sub">Write posts, spark conversations, and connect through ideas.</p>
+    </section>
+
+    <!-- CREATE POST -->
+    <section class="section">
+      <div class="section-label">Write a Post</div>
+      <div class="create-card">
+        <input type="text" id="postTitle" class="field" placeholder="Your post title…" />
+        <textarea id="postBody" class="field field-ta" placeholder="What's on your mind? Share your story…" rows="5"></textarea>
+        <div class="create-footer">
+          <span id="postError" class="inline-error hidden"></span>
+          <button class="btn-publish" id="publishBtn" onclick="createPost()">
+            <span id="publishText">Publish Post</span>
+            <span id="publishSpinner" class="spinner hidden"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSTS FEED -->
+    <section class="section">
+      <div class="feed-header">
+        <div class="section-label">Latest Posts</div>
+        <button class="btn-refresh" onclick="fetchPosts()" title="Refresh">↻ Refresh</button>
+      </div>
+
+      <div id="loadingState" class="state-msg">
+        <div class="loader"></div>
+        <p>Fetching posts…</p>
+      </div>
+      <div id="emptyState" class="state-msg hidden">
+        <div class="empty-icon">✦</div>
+        <p>No posts yet. Be the first to write!</p>
+      </div>
+      <div id="postsFeed" class="posts-feed"></div>
+    </section>
+
+  </main>
+
+  <!-- COMMENT MODAL -->
+  <div id="commentModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="commentModalTitle">Add a Comment</h3>
+        <button class="modal-close" onclick="closeCommentModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="commentUser" class="field" placeholder="Your name…" />
+        <textarea id="commentBody" class="field field-ta" placeholder="Write your comment…" rows="3"></textarea>
+        <span id="commentError" class="inline-error hidden"></span>
+        <button class="btn-publish" id="commentBtn" onclick="submitComment()">
+          <span id="commentText">Post Comment</span>
+          <span id="commentSpinner" class="spinner hidden"></span>
+        </button>
+      </div>
+
+      <!-- Comments List -->
+      <div id="commentsList" class="comments-list"></div>
+    </div>
+  </div>
+
+  <!-- LIKE NAME MODAL -->
+  <div id="likeModal" class="modal-overlay hidden">
+    <div class="modal-box modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title">Like this post?</h3>
+        <button class="modal-close" onclick="closeLikeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="likeUser" class="field" placeholder="Enter your name…" />
+        <span id="likeError" class="inline-error hidden"></span>
+        <button class="btn-publish" onclick="submitLike()">
+          <span>❤ Like</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
